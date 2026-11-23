@@ -1,27 +1,57 @@
 import { Videojuegos } from "./videojuegos.js";
 import { buscarPorTexto, anadir } from "./logica.js";
 
+/**
+ * Gestiona una colección de videojuegos y permite
+ * añadir, buscar, listar y eliminar videojuegos.
+ */
 export class Videoteca {
+
+    /**
+     * Crea una videoteca con una colección de videojuegos.
+     * @param {Videojuegos[]} videojuegos - Array de videojuegos.
+     */
     constructor(videojuegos) {
         this._videojuegos = videojuegos;
     }
 
+    /**
+     * Obtiene el número total de videojuegos de la colección.
+     * @returns {number} El número total de videojuegos.
+     */
     get total() {
         return this._videojuegos.length;
     }
 
+    /**
+     * Devuelve una copia del array de videojuegos.
+     * @returns {Videojuegos[]} La lista de videojuegos.
+     */
     listar() {
         return [...this._videojuegos];
     }
 
+    /**
+     * Añade un videojuego a la colección.
+     * @param {Videojuegos} videojuego - El videojuego que se quiere añadir.
+     */
     anadir(videojuego) {
-        return anadir(this._videojuegos, videojuego)
+        return anadir(this._videojuegos, videojuego);
     }
 
+    /**
+     * Busca videojuegos por su título o categoría.
+     * @param {string} texto - El texto que se quiere buscar.
+     * @returns {Videojuegos[]} Los videojuegos que coinciden con la búsqueda.
+     */
     buscar(texto) {
         return buscarPorTexto(this._videojuegos, texto);
     }
 
+    /**
+     * Elimina un videojuego de la colección mediante su ID.
+     * @param {number} id - El identificador del videojuego que se quiere eliminar.
+     */
     eliminar(id) {
         for (let i = 0; i < this._videojuegos.length; i++) {
             if (this._videojuegos[i].id === id) {
@@ -32,6 +62,11 @@ export class Videoteca {
         }
     }
 
+    /**
+     * Crea una videoteca a partir de un array de datos de videojuegos.
+     * @param {Object[]} datos - Array con los datos de los videojuegos.
+     * @returns {Videoteca} Una nueva instancia de Videoteca.
+     */
     static desdeDatos(datos) {
         const videojuegos = [];
         for (const d of datos) {
@@ -41,4 +76,3 @@ export class Videoteca {
     }
 
 }
-
