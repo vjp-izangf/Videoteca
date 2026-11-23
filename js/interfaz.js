@@ -1,3 +1,4 @@
+import { Videoteca } from "./videoteca.js";
 import { datosVideojuegos } from "./datos.js";
 import {
   listarVideojuegos,
@@ -12,6 +13,7 @@ import {
 } from "./logica.js";
 import { Videojuegos } from "./videojuegos.js";
 
+const videoteca = Videoteca.desdeDatos(datosVideojuegos);
 
 const introVideojuegos = [];
 for (const datos of datosVideojuegos){
@@ -20,7 +22,7 @@ for (const datos of datosVideojuegos){
 
 const nombreAplicacion = "Videoteca";
 const DIAS_RECIENTES = 1095;
-console.log(`${nombreAplicacion}: ${introVideojuegos.length} videojuegos cargados.`);
+console.log(`${nombreAplicacion}: ${videoteca.total} videojuegos cargados.`);
 console.table(introVideojuegos);
 
 const LIMITE = 7;
@@ -103,7 +105,7 @@ function pintarEstadisticas(videojuegos) {
     const resultado = mostrarEstadisticas(videojuegos);
     const elemento = document.querySelector("#estadisticas");
 
-    if (resultado === null) {
+    if (resultado === undefined) {
         elemento.textContent = "No hay videojuegos para mostrar estadísticas.";
         return;
     }
@@ -142,22 +144,21 @@ function pintar(videojuegos) {
   listado.replaceChildren();
 
   for (const videojuego of videojuegos) {
-    const objeto = new Videojuegos(videojuego);
-    listado.append(crearTarjeta(objeto));
+    listado.append(crearTarjeta(videojuego));
   }
 }
 
-pintar(datosVideojuegos);
+pintar(videoteca.listar());
 //Estado y Actualizar botones
 let textoBuscado = "";
 let criterio = "ninguno";
 
 function actualizar() {
-  const encontrados = buscarPorTexto(introVideojuegos, textoBuscado);
+  const encontrados = videoteca.buscar(textoBuscado);
   const ordenadas = ordenar(encontrados, criterio);
   pintar(ordenadas);
   pintarResumen(ordenadas.length);
-  pintarEstadisticas(introVideojuegos);
+  pintarEstadisticas(videoteca.listar());
 }
 
 buscador.addEventListener("input", () => {
@@ -169,7 +170,7 @@ function pintarResumen(mostrados) {
   const resumen = document.querySelector("#resumen");
 
   if (mostrados > 0) {
-    resumen.textContent = `Mostrando ${mostrados} de ${introVideojuegos.length} Videojuegos`;
+    resumen.textContent = `Mostrando ${mostrados} de ${videoteca.total} Videojuegos`;
   } else {
     resumen.textContent = `No hay videojuegos que contengan "${textoBuscado}"`;
   }
@@ -237,7 +238,7 @@ actualizar();
       fechaLanzamiento: new Date().toISOString().slice(0, 10),
     });
 
-    anadir(introVideojuegos, videojuego);
+    videoteca.anadir(videojuego);
 
     campoNombre.value = ""; //Deja vacío el input para que podamos escribir otro videojuego.
     actualizar();
