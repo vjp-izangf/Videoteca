@@ -102,18 +102,28 @@ contarPorCategoria(introVideojuegos);
 //Pintar nuestro html
 
 function pintarEstadisticas(videojuegos) {
-    const resultado = mostrarEstadisticas(videojuegos);
-    const elemento = document.querySelector("#estadisticas");
+    const panel = document.querySelector("#estadisticas");
+    panel.replaceChildren();
+    const datos = videoteca.estadisticas();
 
-    if (resultado === undefined) {
+    if (datos === null) {
         elemento.textContent = "No hay videojuegos para mostrar estadísticas.";
         return;
     }
 
-    elemento.textContent =
-        `Total: ${resultado.total.toFixed(2)}€ | ` +
-        `Media: ${resultado.media.toFixed(2)}€ | ` +
-        `Precio máximo: ${resultado.maximo.toFixed(2)}€`;
+    const lineas = [`${datos.total} precio en total`,
+                    `${datos.media} precio medio`,
+                    `${datos.tipo} son Simuladores`,
+                    `${datos.caros} son los mas caros`
+    ];
+
+    const elementos = lineas.map(dato => {
+      const li = document.createElement("li");
+      li.textContent = dato;
+      return li;
+    });
+
+    panel.append(...elementos);
 }
 
 const listado = document.querySelector("#listado");

@@ -75,4 +75,17 @@ export class Videoteca {
         return new Videoteca(videojuegos);
     }
 
+    estadisticas() {
+        if (this._videojuegos.length === 0) {
+            return null;
+        }
+        const total = this._videojuegos.reduce((suma, v) => suma + v.precio, 0); 
+        const tipo = this._videojuegos.filter((v) => v.categoria === "Simuladores").length; 
+        const caros = this._videojuegos.filter((v) => v.precio > 60).map((v) => v.titulo);
+        
+        return { total: total, 
+                 media: (total / this._videojuegos.length).toFixed(2), 
+                 tipo: tipo, 
+                 caros: caros};
+    }
 }

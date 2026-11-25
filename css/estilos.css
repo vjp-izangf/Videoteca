@@ -43,3 +43,19 @@ body {
     color: #6b7785;
     font-size: 0.9rem;
 }
+
+.panel{ 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap:.5rem; 
+    list-style: none; 
+    padding: 0; 
+}
+
+.panel li{
+    border: 3px solid;
+    border-color: lightpink;
+    border-radius: 10px;
+    padding: 5px;
+    margin: 5px;
+}
