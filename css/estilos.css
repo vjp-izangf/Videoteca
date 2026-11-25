@@ -1,6 +1,11 @@
+*{
+    box-sizing: border-box;
+}
+
 body {
     font-family: sans-serif;
     margin: 0 2rem;
+    background-color: #FFF0D9;
 
 }
 
@@ -13,11 +18,16 @@ body {
 
 .tarjeta {
     background: white;
-    padding: 1rem;
+    padding: 15px;
     border-radius: 8px;
     box-shadow: 0 1px 4px #0003;
+    min-width: 0;
 }
 
+.tarjeta p {
+    white-space: pre-line;
+    overflow-wrap: break-word ;
+} 
 
 #menu-videoteca {
     background-color: #eeeeee;
@@ -36,7 +46,7 @@ body {
 }
 
 .reciente {
-    border-left: 6px solid #f26b3a
+    border-left: 6px solid lightpink;
 }
 
 .fecha{
@@ -58,4 +68,6 @@ body {
     border-radius: 10px;
     padding: 5px;
     margin: 5px;
+    background-color: white;
+    box-shadow: 0 1px 4px #0003;
 }

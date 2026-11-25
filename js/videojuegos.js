@@ -53,9 +53,9 @@ export class Videojuegos {
      * @returns {string} La descripción del videojuego.
      */
     descripcion() {
-        return `Categoria: ${this.categoria}, 
-        Plataforma: ${this.plataforma}, 
-        Tamaño: ${this.tamaño}, 
+        return `Categoria: ${this.categoria} 
+        Plataforma: ${this.plataforma}
+        Tamaño: ${this.tamaño}
         Precio: ${this.precioTexto}`;
     }
 }
