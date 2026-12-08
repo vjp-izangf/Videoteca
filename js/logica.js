@@ -75,16 +75,19 @@ export function contarPorCategoria(videojuegos) {
 //Sesion8
 export function buscarPorTexto(videojuegos, texto) {
   const buscado = texto.toLowerCase();
-  const resultados = [];
-  for (const videojuego of videojuegos) {
-    if (
-      videojuego.titulo.toLowerCase().includes(buscado) ||
-      videojuego.categoria.toLowerCase().includes(buscado)
-    ) {
-      resultados.push(videojuego);
-    }
-  }
-  return resultados;
+  // const resultados = [];
+  // for (const videojuego of videojuegos) {
+  //   if (
+  //     videojuego.titulo.toLowerCase().includes(buscado) ||
+  //     videojuego.categoria.toLowerCase().includes(buscado)
+  //   ) {
+  //     resultados.push(videojuego);
+  //   }
+  // }
+  return videojuegos.filter((videojuego) =>
+    videojuego.titulo.toLowerCase().includes(buscado) ||
+    videojuego.categoria.toLowerCase().includes(buscado)
+);
 }
 
 export function anadir(videojuegos, videojuego) {

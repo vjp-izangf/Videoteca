@@ -40,6 +40,7 @@ Cada videojuego contiene:
 09/11/2026 --> Sprint 1
 16/11/2026 --> Reto 2
 
+
 ## IA
 
 Hemos utilizado inteligencia artificial como herramienta de apoyo durante el desarrollo del proyecto.

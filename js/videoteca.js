@@ -68,10 +68,12 @@ export class Videoteca {
      * @returns {Videoteca} Una nueva instancia de Videoteca.
      */
     static desdeDatos(datos) {
-        const videojuegos = [];
-        for (const d of datos) {
-            videojuegos.push(new Videojuegos(d));
-        }
+        // const videojuegos = [];
+        // for (const d of datos) {
+        //     videojuegos.push(new Videojuegos(d));
+        // }
+        const videojuegos = datos.map((d) => new Videojuegos(d));
+        
         return new Videoteca(videojuegos);
     }
 
