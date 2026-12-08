@@ -178,12 +178,41 @@ formulario.addEventListener("submit", (event) => {
   actualizar();
 });
 
-fetch("datos/videojuegos.json") // todavía no hay datos
-  .then((respuesta) => respuesta.json())
-  .then((lista) => {
+//fetch("datos/videojuegos.json") // todavía no hay datos
+  //.then((respuesta) => respuesta.json())
+  //.then((lista) => {
+    //videoteca = Videoteca.desdeDatos(lista);
+    //actualizar();
+  //})
+  //.catch((error) => {
+    //console.error("Error al cargar los videojuegos:", error);
+  //});
+
+async function cargarVideojuegos() {
+  const respuesta = await fetch ("datos/videojuegos.json");
+  if (!respuesta.ok) {
+    throw new Error("Error " + respuesta.status);
+  }
+  return await respuesta.json();
+}
+
+//function esperar(ms) {
+  //return new Promise((resolve) => {
+    //setTimeout(resolve, ms);
+  //});
+//}
+
+
+async function iniciar() {
+  estadoCarga.textContent = "Cargando...";
+  try{
+    //await esperar(2000);
+    const lista = await cargarVideojuegos();
     videoteca = Videoteca.desdeDatos(lista);
+    estadoCarga.textContent="";
     actualizar();
-  })
-  .catch((error) => {
-    console.error("Error al cargar los videojuegos:", error);
-  });
+  } catch (error){
+    estadoCarga.textContent = "No se pudieron cargar los videojuegos. ";
+  }
+}
+iniciar();
