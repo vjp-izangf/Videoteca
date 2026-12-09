@@ -39,6 +39,10 @@ Cada videojuego contiene:
 04/11/2026 --> Sesion 12
 09/11/2026 --> Sprint 1
 16/11/2026 --> Reto 2
+18/11/2026 --> Reto 16
+25/12/2026 --> Reto 17
+02/12/2026 --> Reto 18
+09/12/2026 --> Reto 19
 
 
 ## IA
