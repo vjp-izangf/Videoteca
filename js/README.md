@@ -26,9 +26,21 @@ Cada videojuego contiene:
 
 ## Estructura
 
-- `index.html`: estructura de la página.
-- `js/app.js`: datos de los videojuegos.
-- `README.md`: información del proyecto.
+## Estructura del proyecto
+
+Videoteca:
+
+`index.html`: Página principal de la aplicación.
+css:
+    - `estilos.css`: Estilos y diseño de la página.
+datos:
+    - `videojuegos.json`: Datos de los videojuegos.
+js:
+    - `interfaz.js`: Interfaz, eventos y comunicación con el usuario.
+    - `logica.js`: Funciones de búsqueda, ordenación y gestión de datos.
+    - `videojuegos.js`: Clase Videojuegos y sus propiedades y métodos.
+    - `videoteca.js`: Clase Videoteca y gestión de la colección.
+    - `README.md`: Documentación del proyecto.
 
 ## Diario
 
